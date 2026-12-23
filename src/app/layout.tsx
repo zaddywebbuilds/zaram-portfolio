@@ -61,7 +61,7 @@ export const viewport: Viewport = {
 };
 
 /** Set the theme before first paint so there is no flash. */
-const themeScript = `(function(){try{var s=localStorage.getItem("zaram-theme");var m=window.matchMedia("(prefers-color-scheme: light)").matches;document.documentElement.setAttribute("data-theme",s||(m?"light":"dark"));}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();`;
+const themeScript = `(function(){try{var s=localStorage.getItem("zaram-theme");document.documentElement.setAttribute("data-theme",s==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();`;
 
 export default function RootLayout({
   children,

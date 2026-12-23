@@ -5,6 +5,7 @@ import { BuildsIndex } from "@/components/BuildsIndex";
 import { StackMatrix } from "@/components/StackMatrix";
 import { Process } from "@/components/Process";
 import { Cadence } from "@/components/Cadence";
+import { ManifestGrid } from "@/components/ManifestGrid";
 import { Contact } from "@/components/Contact";
 import { projects } from "@/data/projects";
 import { contact, site } from "@/data/site";
@@ -146,6 +147,13 @@ export default function Home() {
         lead="Public repositories, real dates, nothing dressed up."
       >
         <Cadence />
+
+        <div className="mt-14 border-t border-line pt-10">
+          <h3 className="label text-fg-faint">The whole manifest</h3>
+          <div className="mt-6">
+            <ManifestGrid />
+          </div>
+        </div>
       </Section>
 
       <Section
