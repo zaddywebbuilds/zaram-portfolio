@@ -7,7 +7,7 @@ export const site = {
   /** Set to a real number to turn on the WhatsApp link. */
   whatsapp: "",
   location: "Nigeria, working with clients in the US, Canada and Europe",
-  url: "https://zaddywebbuilds.github.io",
+  url: "https://zaddywebbuilds.github.io/zaram-portfolio",
   tagline:
     "A one-person product studio. Sites, software, bots and dashboards, built and shipped.",
   description:
