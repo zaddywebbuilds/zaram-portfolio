@@ -57,6 +57,23 @@ export function Nav() {
           </Link>
         </div>
       </div>
+      {/* Below desktop the sections move to their own scrollable strip,
+          so a phone still gets the whole table of contents. */}
+      <nav
+        aria-label="Sections"
+        className="flex gap-0 overflow-x-auto border-t border-line lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {sections.map((s) => (
+          <Link
+            key={s.id}
+            href={`/#${s.id}`}
+            className="label flex shrink-0 items-center gap-2 whitespace-nowrap border-r border-line px-4 py-3 text-fg-dim transition-colors duration-200 hover:text-fg"
+          >
+            <span className="text-accent">{s.num}</span>
+            {s.title}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }

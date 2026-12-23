@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zaram Digital Solutions, portfolio
 
-## Getting Started
+Static Next.js site. No database, no backend, no platform rent. Builds to plain
+HTML, CSS and JS in `out/` and deploys to GitHub Pages.
 
-First, run the development server:
+## Run it
 
-```bash
+```
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Build it
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The whole site lands in `out/`.
 
-## Learn More
+## Where the content lives
 
-To learn more about Next.js, take a look at the following resources:
+Nothing is hardcoded in a component. To change the site, change data.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| File | What it holds |
+| --- | --- |
+| `src/data/projects.ts` | Every build. Adding one is a single object in the array. |
+| `src/data/caseStudies.ts` | The three deep case studies. |
+| `src/data/site.ts` | Headline, stats, capability matrix, process, FAQs, contact fields. |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Adding a build
 
-## Deploy on Vercel
+Append an object to `projects` in `src/data/projects.ts`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```ts
+{
+  slug: "new-client",
+  name: "New Client",
+  repo: "new-client",          // omit and set `private: true` if closed source
+  category: "websites",         // websites | software | bots | extensions | crm | ai
+  line: "What it did for them, in one sentence.",
+  stack: ["Next.js", "TypeScript"],
+  place: "Lagos, Nigeria",
+  shipped: "2027-01",
+  featured: true,               // show it on the index without expanding
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The manifest grid, the category counts, the filters and the shipping cadence
+chart all read from that array, so they update on their own.
+
+### Adding screenshots
+
+Drop images in `public/shots/` and set `shot: "/shots/name.webp"` on the
+project. Until then each card draws a labelled placeholder frame, so the gap is
+visible rather than broken. WebP or AVIF, roughly 1600 by 1000.
+
+## Configuration
+
+| Environment variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_BASE_PATH` | Set to `/repo-name` when hosting on a GitHub Pages project path. Leave unset for a custom domain or a `username.github.io` site. |
+| `NEXT_PUBLIC_FORM_ENDPOINT` | A Formspree or similar POST endpoint for the contact form. With none set, the form falls back to opening a prefilled email instead of pretending to submit. |
+
+## Deploying to GitHub Pages
+
+A workflow is included at `.github/workflows/deploy.yml`. Push to `main`, then
+in the repository settings set Pages to deploy from GitHub Actions.
+
+For a project path such as `username.github.io/zaram-portfolio`, set the
+repository variable `NEXT_PUBLIC_BASE_PATH` to `/zaram-portfolio`. For a custom
+domain, leave it unset and add a `CNAME` file to `public/`.
+
+Also update `site.url` in `src/data/site.ts`, since the sitemap, canonical URLs
+and social card all read from it.
+
+## Notes
+
+- Fonts are self-hosted in `public/fonts`. There are no runtime CDN requests.
+- The social card at `public/og.png` was generated once; regenerate it if the
+  headline changes.
+- Dark is the default theme, light is a designed alternative, and the choice is
+  stored in `localStorage` under `zaram-theme`.
+- Everything respects `prefers-reduced-motion`. Reveals, the grid fill and the
+  counters all land instantly when motion is off.
