@@ -4,6 +4,7 @@ import { site } from "@/data/site";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { RevealRoot } from "@/components/RevealRoot";
+import { ShotViewerProvider } from "@/components/ShotViewer";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -91,9 +92,11 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
+        <ShotViewerProvider>
+          <Nav />
+          <main id="main">{children}</main>
+          <Footer />
+        </ShotViewerProvider>
         <RevealRoot />
       </body>
     </html>

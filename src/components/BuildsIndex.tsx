@@ -11,6 +11,7 @@ import {
   type Project,
 } from "@/data/projects";
 import { ProjectTile } from "./ProjectTile";
+import { useShotViewer } from "./ShotViewer";
 
 type Filter = "all" | Category;
 
@@ -22,24 +23,27 @@ const FILTERS: { key: Filter; label: string }[] = [
   })),
 ];
 
+/** The curated set. The full count lives on GitHub. */
+const showcase = projects.filter((p) => p.showcase);
+
 export function BuildsIndex() {
   const [filter, setFilter] = useState<Filter>("all");
-  const [expanded, setExpanded] = useState(false);
   const gridRef = useRef<HTMLUListElement>(null);
   const positions = useRef(new Map<string, DOMRect>());
 
   const counts = useMemo(() => {
-    const out: Record<string, number> = { all: projects.length };
-    for (const p of projects) out[p.category] = (out[p.category] ?? 0) + 1;
+    const out: Record<string, number> = { all: showcase.length };
+    for (const p of showcase) out[p.category] = (out[p.category] ?? 0) + 1;
     return out;
   }, []);
 
-  const visible = useMemo(() => {
-    const matched =
-      filter === "all" ? projects : projects.filter((p) => p.category === filter);
-    if (expanded || filter !== "all") return matched;
-    return matched.filter((p) => p.featured);
-  }, [filter, expanded]);
+  const visible = useMemo(
+    () =>
+      filter === "all"
+        ? showcase
+        : showcase.filter((p) => p.category === filter),
+    [filter],
+  );
 
   /** FLIP: measure before paint, then play the delta back. */
   useLayoutEffect(() => {
@@ -94,7 +98,7 @@ export function BuildsIndex() {
         aria-label="Filter builds by category"
         className="flex flex-wrap gap-2"
       >
-        {FILTERS.map((f) => {
+        {FILTERS.filter((f) => (counts[f.key] ?? 0) > 0).map((f) => {
           const on = filter === f.key;
           return (
             <button
@@ -118,8 +122,8 @@ export function BuildsIndex() {
       </div>
 
       <p className="label mt-5 text-fg-faint">
-        Showing {visible.length} of {projects.length}
-        {filter === "all" && !expanded ? " / featured first" : ""}
+        Showing {visible.length} of {showcase.length} / picked from 66 public
+        repositories
       </p>
 
       {/* Cards */}
@@ -132,29 +136,13 @@ export function BuildsIndex() {
         ))}
       </ul>
 
-      {filter === "all" ? (
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <button
-            type="button"
-            onClick={() => setExpanded((v) => !v)}
-            className="label flex h-11 items-center border border-line-strong px-5 text-fg transition-colors duration-200 hover:border-accent hover:text-accent"
-          >
-            {expanded
-              ? "Show featured only"
-              : `Show all ${projects.length} builds`}
-          </button>
-          <p className="text-sm text-fg-dim">
-            This page lists {projects.length} builds. There are 66 public
-            repositories in total.
-          </p>
-        </div>
-      ) : null}
     </div>
   );
 }
 
 function BuildCard({ project: p }: { project: Project }) {
   const href = repoUrl(p.repo);
+  const viewer = useShotViewer();
 
   return (
     <li
@@ -192,7 +180,18 @@ function BuildCard({ project: p }: { project: Project }) {
       <p className="mt-4 text-sm leading-relaxed text-fg-dim">{p.line}</p>
 
       <div className="mt-5">
-        <ProjectTile project={p} />
+        {p.shot && viewer ? (
+          <button
+            type="button"
+            onClick={() => viewer.open(p)}
+            aria-label={`See ${p.name} as it opens`}
+            className="group/shot block w-full cursor-pointer text-left"
+          >
+            <ProjectTile project={p} interactive />
+          </button>
+        ) : (
+          <ProjectTile project={p} />
+        )}
       </div>
 
       <ul className="mt-4 flex flex-wrap gap-1.5">

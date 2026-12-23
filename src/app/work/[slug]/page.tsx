@@ -87,20 +87,32 @@ export default async function CaseStudyPage({
             ))}
           </ul>
 
+          <div className="mt-7 flex flex-wrap gap-3">
+          {project?.live ? (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="label inline-flex h-11 items-center bg-accent px-5 text-accent-ink transition-opacity duration-200 hover:opacity-85"
+            >
+              Open the live site
+            </a>
+          ) : null}
           {source ? (
             <a
               href={source}
               target="_blank"
               rel="noreferrer noopener"
-              className="label mt-7 inline-flex h-11 items-center border border-line-strong px-5 text-fg transition-colors duration-200 hover:border-accent hover:text-accent"
+              className="label inline-flex h-11 items-center border border-line-strong px-5 text-fg transition-colors duration-200 hover:border-accent hover:text-accent"
             >
               Source on GitHub
             </a>
           ) : (
-            <p className="label mt-7 text-fg-faint">
+            <p className="label flex h-11 items-center text-fg-faint">
               Closed source, sold per client
             </p>
           )}
+          </div>
         </div>
       </header>
 
@@ -138,27 +150,46 @@ export default async function CaseStudyPage({
 
             {/* Screenshots */}
             <Block num="04" title="What it looks like">
-              <div className="grid gap-5 sm:grid-cols-2">
-                {study.shots.map((shot) => (
-                  <figure key={shot.caption}>
-                    <div className="relative aspect-[16/10] overflow-hidden border border-line bg-bg-sunk">
-                      <div className="absolute inset-0 flex flex-col justify-between p-4">
-                        <span
-                          aria-hidden
-                          className="h-1 w-10"
-                          style={{ background: colour }}
-                        />
-                        <span className="label text-fg-faint">
-                          Screenshot pending
-                        </span>
-                      </div>
+              {project?.shot ? (
+                <figure className="mb-6">
+                  <div className="overflow-hidden border border-line bg-bg-sunk">
+                    <div className="flex items-center gap-2 border-b border-line px-3 py-2">
+                      <span className="flex gap-1.5" aria-hidden>
+                        <span className="h-[5px] w-[5px] rounded-full bg-line-strong" />
+                        <span className="h-[5px] w-[5px] rounded-full bg-line-strong" />
+                        <span className="h-[5px] w-[5px] rounded-full bg-line-strong" />
+                      </span>
+                      <span className="label truncate text-fg-faint">
+                        {project.live
+                          ?.replace(/^https?:\/\//, "")
+                          .replace(/\/$/, "")}
+                      </span>
                     </div>
-                    <figcaption className="label mt-3 text-fg-faint">
-                      {shot.caption}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={project.shot}
+                      alt={`${project.name} as it appears when you open it`}
+                      width={1600}
+                      height={1000}
+                      className="block h-auto w-full"
+                    />
+                  </div>
+                  <figcaption className="label mt-3 text-fg-faint">
+                    The live site, captured as it opens
+                  </figcaption>
+                </figure>
+              ) : null}
+
+              {!project?.shot ? (
+                <div className="border border-line bg-bg-raised p-6">
+                  <p className="label text-fg-faint">No public capture</p>
+                  <p className="measure mt-3 text-sm leading-relaxed text-fg-dim">
+                    This one is desktop software sold per client, so there is no
+                    public URL to screenshot. A walkthrough is available on
+                    request.
+                  </p>
+                </div>
+              ) : null}
             </Block>
 
             <Block num="05" title="The decisions, and why">

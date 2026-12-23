@@ -44,6 +44,8 @@ export type Project = {
   private?: boolean;
   /** Promoted to the Builds index as a card. */
   featured?: boolean;
+  /** In the curated set of builds shown on the index. */
+  showcase?: boolean;
   /** Has a deep case study at /work/[slug]. */
   caseStudy?: boolean;
   /** Screenshot path under /public/shots. Falls back to a drawn tile. */
@@ -75,6 +77,8 @@ export const projects: Project[] = [
     shipped: "2026-12",
     featured: true,
     caseStudy: true,
+  
+    showcase: true,
   },
   {
     slug: "gigscout",
@@ -93,6 +97,10 @@ export const projects: Project[] = [
     shipped: "2026-12",
     featured: true,
     caseStudy: true,
+  
+    showcase: true,
+    shot: "/shots/gigscout.webp",
+    live: "https://zaddywebbuilds.github.io/freelancegighub/",
   },
   {
     slug: "hackscout-ai",
@@ -141,6 +149,7 @@ export const projects: Project[] = [
     line: "Chrome side panel that runs cold outreach inside Instagram and Facebook DMs at a human pace, with the operator watching every message go out.",
     stack: ["Chrome MV3", "TypeScript", "Side Panel API"],
     shipped: "2026-10",
+    showcase: true,
     featured: true,
   },
   {
@@ -151,6 +160,7 @@ export const projects: Project[] = [
     line: "Chrome side panel that drives a generation session scene by scene, so a multi-shot video brief gets produced in order instead of one prompt at a time.",
     stack: ["Chrome MV3", "TypeScript", "Side Panel API"],
     shipped: "2026-10",
+    showcase: true,
     featured: true,
   },
   {
@@ -161,6 +171,10 @@ export const projects: Project[] = [
     line: "In-house lead sourcing tool that feeds the studio's own pipeline.",
     stack: ["HTML", "JavaScript"],
     shipped: "2026-07",
+  
+    showcase: true,
+    shot: "/shots/leadpuller.webp",
+    live: "https://zaddywebbuilds.github.io/leadpuller/",
   },
   {
     slug: "zaram-healthcheck",
@@ -170,6 +184,9 @@ export const projects: Project[] = [
     line: "Site audit tool used before every client handover: speed, metadata, links and mobile layout in one pass.",
     stack: ["HTML", "JavaScript"],
     shipped: "2026-08",
+  
+    shot: "/shots/zaram-healthcheck.webp",
+    live: "https://zaddywebbuilds.github.io/zaramhealthcheck/",
   },
   {
     slug: "clearcents",
@@ -179,6 +196,10 @@ export const projects: Project[] = [
     line: "Personal money tracker built around one question: what is actually left this month.",
     stack: ["CSS", "JavaScript"],
     shipped: "2026-12",
+  
+    showcase: true,
+    shot: "/shots/clearcents.webp",
+    live: "https://zaddywebbuilds.github.io/ClearCents-/",
   },
   {
     slug: "themoneygame",
@@ -188,6 +209,10 @@ export const projects: Project[] = [
     line: "Interactive product that teaches money decisions by making the player live with them.",
     stack: ["TypeScript", "Next.js"],
     shipped: "2026-12",
+  
+    showcase: true,
+    shot: "/shots/themoneygame.webp",
+    live: "https://zaddywebbuilds.github.io/themoneygame/",
   },
   {
     slug: "thewomanbook",
@@ -197,6 +222,9 @@ export const projects: Project[] = [
     line: "Digital book product with a reading experience built for phones first.",
     stack: ["HTML", "CSS"],
     shipped: "2026-12",
+  
+    shot: "/shots/thewomanbook.webp",
+    live: "https://zaddywebbuilds.github.io/thewomanbook/",
   },
   {
     slug: "monoceros",
@@ -215,6 +243,10 @@ export const projects: Project[] = [
     line: "Front end and positioning site for an AI product.",
     stack: ["TypeScript", "Next.js"],
     shipped: "2026-08",
+  
+    showcase: true,
+    shot: "/shots/valoai.webp",
+    live: "https://zaddywebbuilds.github.io/valoai/",
   },
   {
     slug: "fastest-exchange",
@@ -224,6 +256,10 @@ export const projects: Project[] = [
     line: "Rate and conversion interface for an exchange service, built to make the number the first thing you see.",
     stack: ["TypeScript", "Next.js"],
     shipped: "2026-08",
+  
+    showcase: true,
+    shot: "/shots/fastest-exchange.webp",
+    live: "https://zaddywebbuilds.github.io/fastest.exchange/",
   },
 
   // ------------------------------------------------------ Nigeria, client web
@@ -237,6 +273,10 @@ export const projects: Project[] = [
     place: "Lagos, Nigeria",
     shipped: "2026-11",
     featured: true,
+  
+    showcase: true,
+    shot: "/shots/byjooy-fashion.webp",
+    live: "https://zaddywebbuilds.github.io/byjooyfashion/",
   },
   {
     slug: "hephzibah-schools",
@@ -248,6 +288,10 @@ export const projects: Project[] = [
     place: "Nigeria",
     shipped: "2026-12",
     featured: true,
+  
+    showcase: true,
+    shot: "/shots/hephzibah-schools.webp",
+    live: "https://zaddywebbuilds.github.io/Hephzibah-Group-of-Schools/",
   },
   {
     slug: "akunnama-farms",
@@ -259,6 +303,10 @@ export const projects: Project[] = [
     place: "Abia State, Nigeria",
     shipped: "2026-12",
     featured: true,
+  
+    showcase: true,
+    shot: "/shots/akunnama-farms.webp",
+    live: "https://zaddywebbuilds.github.io/AKUNNAMA-FARMS/",
   },
   {
     slug: "vellure",
@@ -270,6 +318,10 @@ export const projects: Project[] = [
     place: "Nigeria",
     shipped: "2026-12",
     featured: true,
+  
+    showcase: true,
+    shot: "/shots/vellure.webp",
+    live: "https://zaddywebbuilds.github.io/VELLURE-/",
   },
   {
     slug: "duchess-bakehouse",
@@ -281,6 +333,9 @@ export const projects: Project[] = [
     place: "Lagos, Nigeria",
     shipped: "2026-12",
     featured: true,
+  
+    shot: "/shots/duchess-bakehouse.webp",
+    live: "https://zaddywebbuilds.github.io/duchessbakehouse/",
   },
   {
     slug: "moadop",
@@ -292,6 +347,10 @@ export const projects: Project[] = [
     place: "Nigeria",
     shipped: "2026-11",
     featured: true,
+  
+    showcase: true,
+    shot: "/shots/moadop.webp",
+    live: "https://zaddywebbuilds.github.io/moadop/",
   },
   {
     slug: "arthrolive",
@@ -302,6 +361,10 @@ export const projects: Project[] = [
     stack: ["Astro", "GitHub Pages"],
     place: "Nigeria",
     shipped: "2026-11",
+  
+    showcase: true,
+    shot: "/shots/arthrolive.webp",
+    live: "https://zaddywebbuilds.github.io/ArthroLive-Herbal-Tea/",
   },
   {
     slug: "wendyherbal",
@@ -312,6 +375,9 @@ export const projects: Project[] = [
     stack: ["TypeScript", "Next.js"],
     place: "Nigeria",
     shipped: "2026-11",
+  
+    shot: "/shots/wendyherbal.webp",
+    live: "https://zaddywebbuilds.github.io/wendyherbal/",
   },
   {
     slug: "oyinbo-lounge",
@@ -322,6 +388,10 @@ export const projects: Project[] = [
     stack: ["CSS", "HTML", "GitHub Pages"],
     place: "Nigeria",
     shipped: "2026-10",
+  
+    showcase: true,
+    shot: "/shots/oyinbo-lounge.webp",
+    live: "https://zaddywebbuilds.github.io/OYINBO-LOUNGE-RESTAURANT/",
   },
   {
     slug: "verefem",
@@ -332,6 +402,10 @@ export const projects: Project[] = [
     stack: ["HTML", "CSS"],
     place: "Nigeria",
     shipped: "2026-11",
+  
+    showcase: true,
+    shot: "/shots/verefem.webp",
+    live: "https://zaddywebbuilds.github.io/verefem/",
   },
   {
     slug: "adolescent-girl",
@@ -341,6 +415,9 @@ export const projects: Project[] = [
     line: "Campaign site for adolescent girl programming, written for the people it serves rather than for donors.",
     stack: ["TypeScript", "Next.js"],
     shipped: "2026-11",
+  
+    shot: "/shots/adolescent-girl.webp",
+    live: "https://zaddywebbuilds.github.io/adolescent-girl/",
   },
   {
     slug: "isosha",
@@ -350,6 +427,10 @@ export const projects: Project[] = [
     line: "Brand and service site built as a fast static front end.",
     stack: ["JavaScript", "GitHub Pages"],
     shipped: "2026-11",
+  
+    showcase: true,
+    shot: "/shots/isosha.webp",
+    live: "https://zaddywebbuilds.github.io/isosha/",
   },
   {
     slug: "henaco-beverages",
@@ -359,6 +440,9 @@ export const projects: Project[] = [
     line: "Beverage company site with the product line and distribution enquiry in one flow.",
     stack: ["HTML", "CSS"],
     shipped: "2026-09",
+  
+    shot: "/shots/henaco-beverages.webp",
+    live: "https://zaddywebbuilds.github.io/Henacobeverages/",
   },
   {
     slug: "bmp-clothing",
@@ -368,6 +452,9 @@ export const projects: Project[] = [
     line: "Clothing label storefront built static and fast.",
     stack: ["JavaScript", "GitHub Pages"],
     shipped: "2026-10",
+  
+    shot: "/shots/bmp-clothing.webp",
+    live: "https://zaddywebbuilds.github.io/bmpclothing/",
   },
   {
     slug: "zaram-luxury-fragrance",
@@ -377,6 +464,10 @@ export const projects: Project[] = [
     line: "Fragrance storefront with the catalogue built to be browsed on a phone.",
     stack: ["JavaScript", "GitHub Pages"],
     shipped: "2026-07",
+  
+    showcase: true,
+    shot: "/shots/zaram-luxury-fragrance.webp",
+    live: "https://zaddywebbuilds.github.io/zaramluxuryfragrance/",
   },
   {
     slug: "banglog-hair-magic",
@@ -386,6 +477,9 @@ export const projects: Project[] = [
     line: "Hair care brand site and product range.",
     stack: ["HTML", "CSS"],
     shipped: "2026-07",
+  
+    shot: "/shots/banglog-hair-magic.webp",
+    live: "https://zaddywebbuilds.github.io/BANGLOGHAIRMAGIC/",
   },
   {
     slug: "body-butter-neutral",
@@ -395,6 +489,9 @@ export const projects: Project[] = [
     line: "Custom Shopify theme work in Liquid for a body care product, delivered in two colourways of the same build.",
     stack: ["Liquid", "Shopify", "CSS"],
     shipped: "2026-10",
+  
+    shot: "/shots/body-butter-neutral.webp",
+    live: "https://zaddywebbuilds.github.io/moisturizing-body-butter-neutral/",
   },
 
   // ----------------------------------------------- North America, client web
@@ -415,6 +512,10 @@ export const projects: Project[] = [
     shipped: "2026-12",
     featured: true,
     caseStudy: true,
+  
+    showcase: true,
+    shot: "/shots/thank-heaven-4711.webp",
+    live: "https://zaddywebbuilds.github.io/thankheaven4711/",
   },
   {
     slug: "hosted-havens",
@@ -426,6 +527,10 @@ export const projects: Project[] = [
     place: "United States",
     shipped: "2026-11",
     featured: true,
+  
+    showcase: true,
+    shot: "/shots/hosted-havens.webp",
+    live: "https://zaddywebbuilds.github.io/hostedhaven/",
   },
   {
     slug: "park-city-ski-villa",
@@ -437,6 +542,10 @@ export const projects: Project[] = [
     place: "Park City, Utah",
     shipped: "2026-12",
     featured: true,
+  
+    showcase: true,
+    shot: "/shots/park-city-ski-villa.webp",
+    live: "https://zaddywebbuilds.github.io/parkcityskivilla/",
   },
   {
     slug: "kj-augusta-rentals",
@@ -457,6 +566,10 @@ export const projects: Project[] = [
     stack: ["HTML", "CSS"],
     place: "Scottsdale, Arizona",
     shipped: "2026-08",
+  
+    showcase: true,
+    shot: "/shots/scottsdale-condo-rentals.webp",
+    live: "https://zaddywebbuilds.github.io/scottsdaleazcondorentals/",
   },
   {
     slug: "dune-road-rental",
@@ -467,6 +580,10 @@ export const projects: Project[] = [
     stack: ["HTML", "CSS"],
     place: "United States",
     shipped: "2026-08",
+  
+    showcase: true,
+    shot: "/shots/dune-road-rental.webp",
+    live: "https://zaddywebbuilds.github.io/duneroadrental/",
   },
   {
     slug: "starlit-stays",
@@ -476,6 +593,9 @@ export const projects: Project[] = [
     line: "Short-term stay brand site.",
     stack: ["HTML", "CSS"],
     shipped: "2026-08",
+  
+    shot: "/shots/starlit-stays.webp",
+    live: "https://zaddywebbuilds.github.io/StarlitStays/",
   },
   {
     slug: "windmill-trails",
@@ -485,6 +605,9 @@ export const projects: Project[] = [
     line: "Property and location site built static for speed on mobile data.",
     stack: ["HTML", "CSS"],
     shipped: "2026-09",
+  
+    shot: "/shots/windmill-trails.webp",
+    live: "https://zaddywebbuilds.github.io/WindmillTrails/",
   },
   {
     slug: "amador-hotel",
@@ -494,6 +617,10 @@ export const projects: Project[] = [
     line: "Hotel site with rooms, rates and the booking path in a straight line.",
     stack: ["HTML", "CSS"],
     shipped: "2026-08",
+  
+    showcase: true,
+    shot: "/shots/amador-hotel.webp",
+    live: "https://zaddywebbuilds.github.io/amador-hotel/",
   },
   {
     slug: "rent-a-place",
@@ -503,6 +630,9 @@ export const projects: Project[] = [
     line: "Rental listing front end.",
     stack: ["HTML", "CSS"],
     shipped: "2026-10",
+  
+    shot: "/shots/rent-a-place.webp",
+    live: "https://zaddywebbuilds.github.io/Rent-a-Place/",
   },
   {
     slug: "febright-cleaning",
@@ -514,6 +644,10 @@ export const projects: Project[] = [
     place: "Calgary, Canada",
     shipped: "2026-10",
     featured: true,
+  
+    showcase: true,
+    shot: "/shots/febright-cleaning.webp",
+    live: "https://zaddywebbuilds.github.io/FebRight-Cleaning-Services---Calgary/",
   },
   {
     slug: "rf-enterprise-edmonton",
@@ -524,6 +658,9 @@ export const projects: Project[] = [
     stack: ["HTML", "CSS", "GitHub Pages"],
     place: "Edmonton, Canada",
     shipped: "2026-10",
+  
+    shot: "/shots/rf-enterprise-edmonton.webp",
+    live: "https://zaddywebbuilds.github.io/RF-Enterprise-Edmonton/",
   },
   {
     slug: "gta-exterior-vent-guys",
@@ -534,6 +671,10 @@ export const projects: Project[] = [
     stack: ["HTML", "CSS", "GitHub Pages"],
     place: "Toronto, Canada",
     shipped: "2026-10",
+  
+    showcase: true,
+    shot: "/shots/gta-exterior-vent-guys.webp",
+    live: "https://zaddywebbuilds.github.io/GTA-exterior-vent-guys/",
   },
   {
     slug: "jose-cardoso-cleaning",
@@ -544,6 +685,10 @@ export const projects: Project[] = [
     stack: ["TypeScript", "Next.js"],
     place: "North York, Toronto",
     shipped: "2026-10",
+  
+    showcase: true,
+    shot: "/shots/jose-cardoso-cleaning.webp",
+    live: "https://zaddywebbuilds.github.io/Jose-Cardoso-Cleaning-Service/",
   },
   {
     slug: "sunshine-property-services",
@@ -553,6 +698,9 @@ export const projects: Project[] = [
     line: "Property maintenance company site.",
     stack: ["HTML", "CSS"],
     shipped: "2026-10",
+  
+    shot: "/shots/sunshine-property-services.webp",
+    live: "https://zaddywebbuilds.github.io/sunhsine-property-services/",
   },
   {
     slug: "down-property-restoration",
@@ -562,6 +710,9 @@ export const projects: Project[] = [
     line: "Restoration contractor site built for urgent, same-day enquiries.",
     stack: ["HTML", "CSS"],
     shipped: "2026-10",
+  
+    shot: "/shots/down-property-restoration.webp",
+    live: "https://zaddywebbuilds.github.io/downpropertyrestoration/",
   },
   {
     slug: "leads-cleaning",
@@ -571,6 +722,9 @@ export const projects: Project[] = [
     line: "Cleaning company site and lead capture, shipped in two iterations.",
     stack: ["TypeScript", "Next.js"],
     shipped: "2026-10",
+  
+    shot: "/shots/leads-cleaning.webp",
+    live: "https://zaddywebbuilds.github.io/Leadscleaning/",
   },
 
   // --------------------------------------------------------------- dental
@@ -584,6 +738,10 @@ export const projects: Project[] = [
     place: "United States",
     shipped: "2026-11",
     featured: true,
+  
+    showcase: true,
+    shot: "/shots/dr-paul-andrews-dds.webp",
+    live: "https://zaddywebbuilds.github.io/Dr.-Paul-A.-Andrews-DDS/",
   },
   {
     slug: "havila-dental",
@@ -593,6 +751,9 @@ export const projects: Project[] = [
     line: "Clinic site with treatments, team and appointment request in one clean pass.",
     stack: ["HTML", "CSS"],
     shipped: "2026-07",
+  
+    shot: "/shots/havila-dental.webp",
+    live: "https://zaddywebbuilds.github.io/Havila-Dental-Clinic/",
   },
   {
     slug: "phil-dental",
@@ -602,6 +763,9 @@ export const projects: Project[] = [
     line: "Dental clinic site, static and fast.",
     stack: ["HTML", "CSS"],
     shipped: "2026-07",
+  
+    shot: "/shots/phil-dental.webp",
+    live: "https://zaddywebbuilds.github.io/phildentalclinic/",
   },
   {
     slug: "clinica-dentaria-debbie-costa",
@@ -611,6 +775,9 @@ export const projects: Project[] = [
     line: "Portuguese-language dental clinic site.",
     stack: ["HTML", "CSS"],
     shipped: "2026-07",
+  
+    shot: "/shots/clinica-dentaria-debbie-costa.webp",
+    live: "https://zaddywebbuilds.github.io/Cl-nica-Dent-ria-D.-Debbie-Costa/",
   },
 
   // ------------------------------------------------------- services & brands
@@ -622,6 +789,10 @@ export const projects: Project[] = [
     line: "Engineering firm site with capability and project credibility up front.",
     stack: ["TypeScript", "Next.js"],
     shipped: "2026-09",
+  
+    showcase: true,
+    shot: "/shots/zeus-engineering.webp",
+    live: "https://zaddywebbuilds.github.io/zeusengineering/",
   },
   {
     slug: "mvn-associates",
@@ -631,6 +802,9 @@ export const projects: Project[] = [
     line: "Professional services firm site.",
     stack: ["TypeScript", "Next.js"],
     shipped: "2026-10",
+  
+    shot: "/shots/mvn-associates.webp",
+    live: "https://zaddywebbuilds.github.io/mvnassociates/",
   },
   {
     slug: "alphacoasia",
@@ -641,6 +815,9 @@ export const projects: Project[] = [
     stack: ["MDX", "Next.js", "TypeScript"],
     place: "Asia",
     shipped: "2026-12",
+  
+    shot: "/shots/alphacoasia.webp",
+    live: "https://zaddywebbuilds.github.io/AlphaCoAsia/",
   },
   {
     slug: "cer-green",
@@ -650,6 +827,9 @@ export const projects: Project[] = [
     line: "Sustainability-facing brand site.",
     stack: ["TypeScript", "Next.js"],
     shipped: "2026-12",
+  
+    shot: "/shots/cer-green.webp",
+    live: "https://zaddywebbuilds.github.io/cer.green/",
   },
   {
     slug: "moving-train-social-club",
@@ -659,6 +839,9 @@ export const projects: Project[] = [
     line: "Membership and community organisation site.",
     stack: ["TypeScript", "Next.js"],
     shipped: "2026-07",
+  
+    shot: "/shots/moving-train-social-club.webp",
+    live: "https://zaddywebbuilds.github.io/Moving-Train-Social-Club-International/",
   },
   {
     slug: "montessy-empire-paris",
@@ -669,6 +852,9 @@ export const projects: Project[] = [
     stack: ["TypeScript", "Next.js"],
     place: "Paris, France",
     shipped: "2026-08",
+  
+    shot: "/shots/montessy-empire-paris.webp",
+    live: "https://zaddywebbuilds.github.io/Montessy_empireparis/",
   },
   {
     slug: "shree-govind-bhog",
@@ -678,6 +864,9 @@ export const projects: Project[] = [
     line: "Food brand site built for a catalogue that keeps growing.",
     stack: ["HTML", "CSS"],
     shipped: "2026-09",
+  
+    shot: "/shots/shree-govind-bhog.webp",
+    live: "https://zaddywebbuilds.github.io/ShreeGovind-Bhog/",
   },
   {
     slug: "the-best-barber-shop",
@@ -687,6 +876,10 @@ export const projects: Project[] = [
     line: "Barber shop site with the cut list, the chair and the booking link in one screen.",
     stack: ["TypeScript", "Next.js"],
     shipped: "2026-08",
+  
+    showcase: true,
+    shot: "/shots/the-best-barber-shop.webp",
+    live: "https://zaddywebbuilds.github.io/THE-BEST-BARBER-SHOP/",
   },
   {
     slug: "733-barber-shop",
@@ -696,6 +889,9 @@ export const projects: Project[] = [
     line: "Barber shop site built on the same booking-first pattern.",
     stack: ["TypeScript", "Next.js"],
     shipped: "2026-08",
+  
+    shot: "/shots/733-barber-shop.webp",
+    live: "https://zaddywebbuilds.github.io/733-barber-shop/",
   },
   {
     slug: "ed-vi-hair-barber",
@@ -705,6 +901,9 @@ export const projects: Project[] = [
     line: "Barber and hair studio site.",
     stack: ["TypeScript", "Next.js"],
     shipped: "2026-07",
+  
+    shot: "/shots/ed-vi-hair-barber.webp",
+    live: "https://zaddywebbuilds.github.io/ED-VI-Hair-Barber/",
   },
   {
     slug: "le-barber-shop",
@@ -714,6 +913,9 @@ export const projects: Project[] = [
     line: "Barber shop site, static build.",
     stack: ["JavaScript"],
     shipped: "2026-07",
+  
+    shot: "/shots/le-barber-shop.webp",
+    live: "https://zaddywebbuilds.github.io/Le-Barber-Shop/",
   },
   {
     slug: "floraher",
@@ -723,6 +925,9 @@ export const projects: Project[] = [
     line: "Florist and gifting brand site.",
     stack: ["HTML", "CSS"],
     shipped: "2026-07",
+  
+    shot: "/shots/floraher.webp",
+    live: "https://zaddywebbuilds.github.io/floraher/",
   },
   {
     slug: "raymond-cheung",
@@ -732,6 +937,9 @@ export const projects: Project[] = [
     line: "Personal professional site.",
     stack: ["TypeScript", "Next.js"],
     shipped: "2026-07",
+  
+    shot: "/shots/raymond-cheung.webp",
+    live: "https://zaddywebbuilds.github.io/Raymondcheung/",
   },
   {
     slug: "bennett-webinar",
@@ -741,6 +949,9 @@ export const projects: Project[] = [
     line: "Webinar registration page built to do one job and nothing else.",
     stack: ["HTML", "CSS"],
     shipped: "2026-10",
+  
+    shot: "/shots/bennett-webinar.webp",
+    live: "https://zaddywebbuilds.github.io/bennettwebinar/",
   },
   {
     slug: "powa",
@@ -750,6 +961,9 @@ export const projects: Project[] = [
     line: "Python tooling project, built to automate a job that was being done by hand.",
     stack: ["Python"],
     shipped: "2026-11",
+  
+    shot: "/shots/powa.webp",
+    live: "https://zaddywebbuilds.github.io/powa/",
   },
   {
     slug: "zaram-leadflow",
@@ -759,6 +973,10 @@ export const projects: Project[] = [
     line: "Lead flow dashboard used to run the studio's own outreach pipeline.",
     stack: ["HTML", "JavaScript", "Dashboard"],
     shipped: "2026-10",
+  
+    showcase: true,
+    shot: "/shots/zaram-leadflow.webp",
+    live: "https://zaddywebbuilds.github.io/ZaramLeadFlow/",
   },
 ];
 

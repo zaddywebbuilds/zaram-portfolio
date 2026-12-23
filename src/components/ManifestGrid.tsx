@@ -7,6 +7,7 @@ import {
   projects,
   type Category,
 } from "@/data/projects";
+import { useShotViewer } from "./ShotViewer";
 
 /**
  * The signature element. One cell per build, coloured by category, filling in
@@ -16,6 +17,7 @@ import {
 export function ManifestGrid() {
   const [filled, setFilled] = useState(false);
   const [active, setActive] = useState<number | null>(null);
+  const viewer = useShotViewer();
   const hostRef = useRef<HTMLDivElement>(null);
 
   const counts = useMemo(() => {
@@ -95,8 +97,8 @@ export function ManifestGrid() {
           <>
             <p className="label text-fg-faint">The manifest</p>
             <p className="mt-1.5 max-w-xl text-[13px] leading-snug text-fg-dim">
-              One cell per build. Point at any of them to read what it is, or
-              tab through with the keyboard. Colour is the category.
+              One cell per build. Point at any of them to read what it is,
+              click to see the site as it opens. Colour is the category.
             </p>
           </>
         )}
@@ -114,14 +116,15 @@ export function ManifestGrid() {
           const colour = CATEGORY_COLOR[p.category];
           const isActive = active === i;
           return (
-            <a
+            <button
               key={p.slug}
-              href={`/#build-${p.slug}`}
+              type="button"
+              onClick={() => viewer?.open(p)}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               onBlur={() => setActive(null)}
-              aria-label={`${p.name}, ${CATEGORY_LABEL[p.category]}`}
-              className="relative block aspect-square transition-[background-color,transform,opacity] duration-200 ease-[cubic-bezier(.2,.8,.2,1)]"
+              aria-label={`${p.name}, ${CATEGORY_LABEL[p.category]}. See it full size.`}
+              className="relative block aspect-square cursor-pointer transition-[background-color,transform,opacity] duration-200 ease-[cubic-bezier(.2,.8,.2,1)]"
               style={{
                 backgroundColor: filled ? colour : "var(--grid-empty)",
                 opacity: filled ? (isActive ? 1 : 0.68) : 0.25,

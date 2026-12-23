@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Node-only helper scripts for capturing and converting screenshots.
+    "scripts/**",
   ]),
 ]);
 
