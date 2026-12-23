@@ -5,19 +5,21 @@ import type { NextConfig } from "next";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
-  output: "export",
-  trailingSlash: true,
-  basePath,
-  images: {
-    unoptimized: true,
-  },
+  // Keep Turbopack from walking up to the home directory for a lockfile.
   turbopack: {
+    root: __dirname,
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
     },
+  },
+  output: "export",
+  trailingSlash: true,
+  basePath,
+  images: {
+    unoptimized: true,
   },
 };
 

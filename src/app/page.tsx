@@ -1,69 +1,164 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Hero } from "@/components/Hero";
+import { Section } from "@/components/Section";
+import { BuildsIndex } from "@/components/BuildsIndex";
+import { StackMatrix } from "@/components/StackMatrix";
+import { Process } from "@/components/Process";
+import { Cadence } from "@/components/Cadence";
+import { Contact } from "@/components/Contact";
+import { projects } from "@/data/projects";
+import { contact, site } from "@/data/site";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: "Zaram",
+      alternateName: site.handle,
+      url: site.url,
+      sameAs: [site.github],
+      jobTitle: "Software developer",
+      description: site.description,
+      knowsAbout: [
+        "Next.js",
+        "Astro",
+        "TypeScript",
+        "Python",
+        "FastAPI",
+        "PyQt6",
+        "Chrome extensions",
+        "Telegram bots",
+        "Static site hosting",
+      ],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${site.url}/#service`,
+      name: site.name,
+      url: site.url,
+      founder: { "@id": `${site.url}/#person` },
+      description: site.description,
+      areaServed: [
+        { "@type": "Country", name: "Nigeria" },
+        { "@type": "Country", name: "United States" },
+        { "@type": "Country", name: "Canada" },
+        { "@type": "Country", name: "Portugal" },
+        { "@type": "Country", name: "France" },
+      ],
+      serviceType: [
+        "Website design and development",
+        "Web application development",
+        "Desktop software development",
+        "Telegram bot development",
+        "Browser extension development",
+      ],
+    },
+  ],
+};
 
 export default function Home() {
+  const cases = projects.filter((p) => p.caseStudy);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <Hero />
+
+      <Section
+        id="builds"
+        num="01"
+        title="Builds"
+        lead="Client sites, desktop software, bots and the tools behind them."
+        aside={
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href={site.github}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noreferrer noopener"
+            className="label flex h-11 items-center border border-line px-4 text-fg-dim transition-colors duration-200 hover:border-accent hover:text-accent"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+            All 66 on GitHub
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        }
+      >
+        <BuildsIndex />
+
+        {/* Case studies */}
+        <div className="mt-16 border-t border-line pt-10">
+          <h3 className="label text-fg-faint">Three, in depth</h3>
+          <ul className="mt-6 grid gap-px border border-line bg-line md:grid-cols-3">
+            {cases.map((p) => (
+              <li key={p.slug} className="bg-bg">
+                <Link
+                  href={`/work/${p.slug}`}
+                  className="group flex h-full flex-col justify-between gap-6 p-6 transition-colors duration-200 hover:bg-bg-raised md:p-7"
+                >
+                  <div>
+                    <h4 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-fg">
+                      {p.name}
+                    </h4>
+                    <p className="mt-3 text-sm leading-relaxed text-fg-dim">
+                      {p.line}
+                    </p>
+                  </div>
+                  <span className="label flex items-center gap-2 text-accent">
+                    Read it
+                    <span
+                      aria-hidden
+                      className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                    >
+                      &#8594;
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-      </main>
-    </div>
+      </Section>
+
+      <Section
+        id="capability"
+        num="02"
+        title="Capability"
+        lead="What I deliver, and what I build it with."
+      >
+        <StackMatrix />
+      </Section>
+
+      <Section
+        id="process"
+        num="03"
+        title="How it works"
+        lead="Four steps, honest timeframes, and you own the result."
+      >
+        <Process />
+      </Section>
+
+      <Section
+        id="proof"
+        num="04"
+        title="Proof"
+        lead="Public repositories, real dates, nothing dressed up."
+      >
+        <Cadence />
+      </Section>
+
+      <Section
+        id="contact"
+        num="05"
+        title="Start a project"
+        lead={contact.title}
+      >
+        <p className="measure mb-10 text-base leading-relaxed text-fg-dim">
+          {contact.body}
+        </p>
+        <Contact />
+      </Section>
+    </>
   );
 }
