@@ -1,0 +1,24 @@
+import type { NextConfig } from "next";
+
+// Set NEXT_PUBLIC_BASE_PATH to "/repo-name" when deploying to a GitHub Pages
+// project path. Leave it unset for a custom domain or a user/org Pages site.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
+  basePath,
+  images: {
+    unoptimized: true,
+  },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+};
+
+export default nextConfig;
