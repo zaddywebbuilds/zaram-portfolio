@@ -12,6 +12,7 @@ import {
 } from "@/data/projects";
 import { ProjectTile } from "./ProjectTile";
 import { useShotViewer } from "./ShotViewer";
+import { Tilt } from "./Tilt";
 
 type Filter = "all" | Category;
 
@@ -181,14 +182,16 @@ function BuildCard({ project: p }: { project: Project }) {
 
       <div className="mt-5">
         {p.shot && viewer ? (
-          <button
-            type="button"
-            onClick={() => viewer.open(p)}
-            aria-label={`See ${p.name} as it opens`}
-            className="group/shot block w-full cursor-pointer text-left"
-          >
-            <ProjectTile project={p} interactive />
-          </button>
+          <Tilt>
+            <button
+              type="button"
+              onClick={() => viewer.open(p)}
+              aria-label={`See ${p.name} as it opens`}
+              className="group/shot block w-full cursor-pointer text-left"
+            >
+              <ProjectTile project={p} interactive />
+            </button>
+          </Tilt>
         ) : (
           <ProjectTile project={p} />
         )}

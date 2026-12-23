@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { caseStudies } from "@/data/caseStudies";
 import { getProject, repoUrl, CATEGORY_COLOR } from "@/data/projects";
 import { site } from "@/data/site";
+import { Tilt } from "@/components/Tilt";
 
 export function generateStaticParams() {
   return Object.keys(caseStudies).map((slug) => ({ slug }));
@@ -152,7 +153,8 @@ export default async function CaseStudyPage({
             <Block num="04" title="What it looks like">
               {project?.shot ? (
                 <figure className="mb-6">
-                  <div className="overflow-hidden border border-line bg-bg-sunk">
+                  <Tilt max={4} lift={6}>
+                  <div className="overflow-hidden border border-line bg-bg-sunk shadow-[0_40px_80px_-30px_rgba(0,0,0,0.65)]">
                     <div className="flex items-center gap-2 border-b border-line px-3 py-2">
                       <span className="flex gap-1.5" aria-hidden>
                         <span className="h-[5px] w-[5px] rounded-full bg-line-strong" />
@@ -174,7 +176,8 @@ export default async function CaseStudyPage({
                       className="block h-auto w-full"
                     />
                   </div>
-                  <figcaption className="label mt-3 text-fg-faint">
+                  </Tilt>
+                  <figcaption className="label mt-5 text-fg-faint">
                     The live site, captured as it opens
                   </figcaption>
                 </figure>

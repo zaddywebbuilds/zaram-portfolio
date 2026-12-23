@@ -1,12 +1,24 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 
 /**
  * Reveals every [data-reveal] element once, staggered by its position in the
  * batch. Nothing animates when the visitor asks for reduced motion.
  */
 export function RevealRoot() {
+  // Arm the hidden state before paint. Until this runs, and if it never runs,
+  // every [data-reveal] block stays visible.
+  useLayoutEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches;
+    if (reduce) return;
+    document.documentElement.setAttribute("data-reveal-active", "on");
+    return () => {
+      document.documentElement.removeAttribute("data-reveal-active");
+    };
+  }, []);
+
   useEffect(() => {
     const nodes = Array.from(
       document.querySelectorAll<HTMLElement>("[data-reveal]"),
