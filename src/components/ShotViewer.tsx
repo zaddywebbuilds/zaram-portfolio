@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import type { Project } from "@/data/projects";
 import { CATEGORY_COLOR, CATEGORY_LABEL, repoUrl } from "@/data/projects";
+import { asset } from "@/lib/asset";
 
 type Ctx = { open: (p: Project) => void };
 
@@ -122,7 +123,7 @@ function Viewer({
           {p.shot ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={p.shot}
+              src={asset(p.shot)}
               alt={`${p.name} as it appears when you open it`}
               width={1600}
               height={1000}

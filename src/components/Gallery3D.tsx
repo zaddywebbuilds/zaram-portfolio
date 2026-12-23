@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { projects, CATEGORY_LABEL, type Project } from "@/data/projects";
 import { useShotViewer } from "./ShotViewer";
+import { asset } from "@/lib/asset";
 
 const shots = projects.filter((p) => p.shot);
 
@@ -142,7 +143,7 @@ export function Gallery3D({ onReady }: { onReady?: () => void }) {
         transparent: true,
       });
 
-      loader.load(p.shot!, (tex) => {
+      loader.load(asset(p.shot!), (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
         tex.generateMipmaps = true;

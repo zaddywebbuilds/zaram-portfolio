@@ -5,6 +5,7 @@ import { caseStudies } from "@/data/caseStudies";
 import { getProject, repoUrl, CATEGORY_COLOR } from "@/data/projects";
 import { site } from "@/data/site";
 import { Tilt } from "@/components/Tilt";
+import { asset } from "@/lib/asset";
 
 export function generateStaticParams() {
   return Object.keys(caseStudies).map((slug) => ({ slug }));
@@ -169,7 +170,7 @@ export default async function CaseStudyPage({
                     </div>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={project.shot}
+                      src={asset(project.shot)}
                       alt={`${project.name} as it appears when you open it`}
                       width={1600}
                       height={1000}

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useState, useSyncExternalStore } from "react";
 import { projects } from "@/data/projects";
+import { asset } from "@/lib/asset";
 
 const Gallery3D = dynamic(
   () => import("./Gallery3D").then((m) => m.Gallery3D),
@@ -38,7 +39,7 @@ function Mosaic() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={p.shot}
+            src={asset(p.shot!)}
             alt=""
             loading="lazy"
             decoding="async"

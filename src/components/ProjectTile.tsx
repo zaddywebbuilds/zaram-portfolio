@@ -1,4 +1,5 @@
 import { CATEGORY_COLOR, type Project } from "@/data/projects";
+import { asset } from "@/lib/asset";
 
 /**
  * Browser chrome drawn in CSS, holding the capture of the site as it appears
@@ -37,7 +38,7 @@ export function ProjectTile({
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={project.shot}
+              src={asset(project.shot)}
               alt={`${project.name} as it appears when you open it: ${project.line}`}
               width={1600}
               height={1000}
